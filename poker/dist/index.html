@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Corporate Poker League</title>
+    <script>
+      /* Earliest token capture — runs before the JS bundle (critical for iOS Web Clips). */
+      (function () {
+        var K = 'poker_voting_token'
+        var L = 'player_token'
+        var C = 'poker_voting_token='
+        try {
+          var q = new URLSearchParams(location.search)
+          var t = (q.get('token') || q.get('player') || '').trim()
+          if (!t && location.hash) {
+            var h = new URLSearchParams(location.hash.replace(/^#/, ''))
+            t = (h.get('token') || h.get('player') || '').trim()
+          }
+          if (!t) {
+            t = localStorage.getItem(K) || localStorage.getItem(L) || sessionStorage.getItem(K) || ''
+            if (!t && document.cookie) {
+              var m = document.cookie.match(/(?:^|; )poker_voting_token=([^;]*)/)
+              if (m) t = decodeURIComponent(m[1]).trim()
+            }
+          }
+          if (!t) return
+          localStorage.setItem(K, t)
+          localStorage.setItem(L, t)
+          sessionStorage.setItem(K, t)
+          document.cookie =
+            C +
+            encodeURIComponent(t) +
+            '; path=/; max-age=' +
+            400 * 24 * 60 * 60 +
+            '; SameSite=Lax'
+          q.delete('token')
+          q.delete('player')
+          var qs = q.toString()
+          var nh = 'token=' + encodeURIComponent(t)
+          var next =
+            location.pathname + (qs ? '?' + qs : '') + '#' + nh
+          if (location.pathname + location.search + location.hash !== next) {
+            history.replaceState(null, '', next)
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/index-Du8pX7j2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-HFwJcmmB.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
